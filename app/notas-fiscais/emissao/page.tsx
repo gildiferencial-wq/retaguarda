@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createBrowserClient } from "@/lib/supabase/client"
+import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -105,7 +105,10 @@ interface Filial {
 export default function EmissaoNotaFiscalPage() {
   const router = useRouter()
   const { toast } = useToast()
-  const supabase = createBrowserClient()
+  const supabase = createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
 
   const [loading, setLoading] = useState(true)
   const [salvando, setSalvando] = useState(false)
@@ -203,17 +206,7 @@ export default function EmissaoNotaFiscalPage() {
 
     if (filiaisData && filiaisData.length > 0) {
       console.log("[v0] Setando filiais:", filiaisData.length, "itens")
-      setFiliais(
-        filiaisData.map((f: any) => ({
-          id: f.id,
-          codigo: f.codigo,
-          nome: f.nome,
-          cnpj: f.cnpj,
-          ie: f.inscricao_estadual || "",
-          ultimo_numero_nfe: 0,
-          serie_nfe: "1",
-        })),
-      )
+      setFiliais(filiaisData)
       const filialParaSelecionar = filialId || filiaisData[0].id
       console.log("[v0] Filial para selecionar:", filialParaSelecionar)
       setFilialSelecionada(filialParaSelecionar)

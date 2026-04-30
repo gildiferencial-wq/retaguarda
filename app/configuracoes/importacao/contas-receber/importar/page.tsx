@@ -177,7 +177,7 @@ export default function ImportarContasReceberPage() {
           }
 
           // Buscar cliente pelo CPF/CNPJ
-          let clienteId: string | null = null
+          let clienteId = null
           let clienteNome = ""
           if (linha.cliente_cpf_cnpj) {
             const cpfCnpjLimpo = String(linha.cliente_cpf_cnpj).replace(/[^\d]/g, "")

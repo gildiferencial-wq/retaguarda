@@ -104,14 +104,6 @@ ${colorConfig
 
 const ChartTooltip = RechartsPrimitive.Tooltip
 
-type TooltipPayloadItem = {
-  dataKey?: string | number
-  name?: string
-  value?: string | number
-  color?: string
-  payload?: Record<string, unknown>
-}
-
 function ChartTooltipContent({
   active,
   payload,
@@ -126,25 +118,14 @@ function ChartTooltipContent({
   color,
   nameKey,
   labelKey,
-}: React.ComponentProps<'div'> & {
-  active?: boolean
-  payload?: TooltipPayloadItem[]
-  label?: unknown
-  labelFormatter?: (label: unknown, payload: TooltipPayloadItem[]) => React.ReactNode
-  formatter?: (
-    value: unknown,
-    name: unknown,
-    item: TooltipPayloadItem,
-    index: number,
-    payload: unknown,
-  ) => React.ReactNode
-  hideLabel?: boolean
-  hideIndicator?: boolean
-  indicator?: 'line' | 'dot' | 'dashed'
-  nameKey?: string
-  labelKey?: string
-  labelClassName?: string
-}) {
+}: React.ComponentProps<typeof RechartsPrimitive.Tooltip> &
+  React.ComponentProps<'div'> & {
+    hideLabel?: boolean
+    hideIndicator?: boolean
+    indicator?: 'line' | 'dot' | 'dashed'
+    nameKey?: string
+    labelKey?: string
+  }) {
   const { config } = useChart()
 
   const tooltipLabel = React.useMemo(() => {
@@ -160,7 +141,7 @@ function ChartTooltipContent({
         ? config[label as keyof typeof config]?.label || label
         : itemConfig?.label
 
-    if (labelFormatter && payload) {
+    if (labelFormatter) {
       return (
         <div className={cn('font-medium', labelClassName)}>
           {labelFormatter(value, payload)}
@@ -269,25 +250,17 @@ function ChartTooltipContent({
 
 const ChartLegend = RechartsPrimitive.Legend
 
-type LegendPayloadItem = {
-  value?: string | number
-  color?: string
-  dataKey?: string | number
-  payload?: unknown
-}
-
 function ChartLegendContent({
   className,
   hideIcon = false,
   payload,
   verticalAlign = 'bottom',
   nameKey,
-}: React.ComponentProps<'div'> & {
-  payload?: LegendPayloadItem[]
-  verticalAlign?: 'top' | 'bottom' | 'middle'
-  hideIcon?: boolean
-  nameKey?: string
-}) {
+}: React.ComponentProps<'div'> &
+  Pick<RechartsPrimitive.LegendProps, 'payload' | 'verticalAlign'> & {
+    hideIcon?: boolean
+    nameKey?: string
+  }) {
   const { config } = useChart()
 
   if (!payload?.length) {

@@ -429,7 +429,7 @@ export default function PropostaClienteForm({ proposta, itens: itensIniciais, ex
 
       {/* Footer */}
       <footer className="text-center py-6 text-xs text-muted-foreground">
-        <p>Proposta gerada por {proposta.empresas?.nome_fantasia || proposta.empresas?.razao_social}</p>
+        <p>Proposta gerada por {proposta.empresas?.nome}</p>
       </footer>
     </div>
   )

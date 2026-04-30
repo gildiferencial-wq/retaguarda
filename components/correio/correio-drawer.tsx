@@ -41,7 +41,6 @@ interface Conversa {
   nao_lidas: number
   participantes: Array<{
     id: string
-    usuario_id?: string
     nome: string
     avatar_url?: string
   }>

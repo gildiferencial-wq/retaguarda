@@ -29,8 +29,6 @@ interface Pedido {
   codigo?: string
   cliente_id?: number
   empresa_id?: string
-  filial_id?: string
-  status?: string
   status_liberacao?: string
   status_entrega?: string
   status_financeiro?: string
@@ -727,7 +725,7 @@ setLoadingLiberar(false)
         })
         .eq("id", pedido.id)
       
-      alert(`Nota Fiscal emitida com sucesso!\nNúmero: ${numeroNF}\nFinanceiro gerado: 1 parcela(s)`)
+      alert(`Nota Fiscal emitida com sucesso!\nNúmero: ${numeroNF}\nFinanceiro gerado: ${parcelas?.length || 1} parcela(s)`)
       router.refresh()
     } catch (error) {
       console.error("Erro ao gerar NF:", error)

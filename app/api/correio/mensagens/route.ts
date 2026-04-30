@@ -169,7 +169,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Buscar dados do remetente
-    let remetenteData: { id: string; nome: string; email?: string } | null = null
+    let remetenteData = null
     const { data: usuarioSistema } = await supabase
       .from("usuarios_sistema")
       .select("id, nome, email")

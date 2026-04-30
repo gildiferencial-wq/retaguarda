@@ -100,7 +100,7 @@ export function VisualizadorTela({ terminalId, terminalNome, terminalIp }: Visua
 
     const handleKeyDown = (e: KeyboardEvent) => {
       e.preventDefault()
-      const modificadores: string[] = []
+      const modificadores = []
       if (e.ctrlKey) modificadores.push("ctrl")
       if (e.shiftKey) modificadores.push("shift")
       if (e.altKey) modificadores.push("alt")

@@ -1404,7 +1404,7 @@ export function ComandasTouch({ empresaId, filialId, filialNome, operadorId, ope
               <input
                 ref={consultaInputRef}
                 type="text"
-                className="w-full h-12 text-lg px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
+                className="w-full px-4 py-3 text-lg border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500"
                 placeholder="Digite QTD*CODIGO, código ou descrição..."
                 value={termoBusca}
                 autoFocus
@@ -1467,6 +1467,7 @@ export function ComandasTouch({ empresaId, filialId, filialNome, operadorId, ope
                     setResultadosBusca([])
                   }
                 }}
+                className="w-full h-12 text-lg"
               />
               <p className="text-xs text-muted-foreground mt-1">
                 Digite QTD*CODIGO (ex: 4*55) ou apenas o codigo/descricao e pressione Enter

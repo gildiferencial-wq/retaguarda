@@ -319,14 +319,16 @@ export default function FichasTecnicasPage() {
       .in("id", produtoIds)
     
     if (error || !produtosAtualizados) {
-      toast.error("Não foi possível buscar os preços atualizados")
+      toast({
+        title: "Erro",
+        description: "Não foi possível buscar os preços atualizados",
+        variant: "destructive"
+      })
       return
     }
     
     // Criar mapa de preços por produto_id
-    const precosMap = new Map<string, { id: string; codigo: string; descricao: string; preco_custo: number | null; unidade: string | null }>(
-      produtosAtualizados.map((p: any) => [p.id, p]),
-    )
+    const precosMap = new Map(produtosAtualizados.map(p => [p.id, p]))
     
     // Atualizar insumos com novos preços mantendo quantidades
     const insumosAtualizados = insumos.map(insumo => {
@@ -341,7 +343,7 @@ export default function FichasTecnicasPage() {
             codigo: produtoAtualizado.codigo,
             descricao: produtoAtualizado.descricao,
             preco_custo: novoCusto,
-            unidade: produtoAtualizado.unidade || insumo.unidade
+            unidade: produtoAtualizado.unidade
           }
         }
       }

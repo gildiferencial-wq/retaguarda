@@ -90,7 +90,7 @@ export function FinalizarVendaDialog({
   const [showCupomDialog, setShowCupomDialog] = useState(false)
   const [vendaFinalizada, setVendaFinalizada] = useState(false)
   const [nfceEmitindo, setNfceEmitindo] = useState(false)
-  const [nfceResultado, setNfceResultado] = useState<{sucesso: boolean, chave_acesso?: string, protocolo?: string, numero?: number, erro?: string, qrcode_url?: string, xmlCompleto?: string, xmlNFe?: string, xml?: string} | null>(null)
+  const [nfceResultado, setNfceResultado] = useState<{sucesso: boolean, chave_acesso?: string, protocolo?: string, numero?: number, erro?: string, qrcode_url?: string, xmlCompleto?: string, xmlNFe?: string} | null>(null)
   const [showNfceErroDialog, setShowNfceErroDialog] = useState(false)
   const [nfceErroMsg, setNfceErroMsg] = useState("")
   const valorInputRef = useRef<HTMLInputElement>(null)
@@ -444,8 +444,8 @@ export function FinalizarVendaDialog({
   }
     
     // Modos ESC/POS (USB e Serial) - import dinamico do modulo
-    let printer: { sendRaw: (data: Uint8Array) => Promise<void> } | null = null
-    let gerarCupomFn: ((dados: any) => { getBuffer: () => Uint8Array }) | null = null
+    let printer = null
+    let gerarCupomFn = null
     try {
       const escPosModule = await getEscPosModule()
       printer = escPosModule.getImpressoraConectada()
@@ -1142,7 +1142,7 @@ const selecionarCliente = (cliente: any) => {
             deveEmitirNfce = true
           } else {
             // Verificar condicoes individuais
-            const tiposPagamento = pagamentosRegistrados.map(p => p.forma.tipo?.toLowerCase() || p.forma.descricao?.toLowerCase() || "")
+            const tiposPagamento = pagamentos.map(p => p.forma.tipo?.toLowerCase() || p.forma.nome?.toLowerCase() || "")
             if (cond.cpf && cpfNota) deveEmitirNfce = true
             if (cond.credito && tiposPagamento.some(t => t.includes("credito") || t.includes("crédito"))) deveEmitirNfce = true
             if (cond.debito && tiposPagamento.some(t => t.includes("debito") || t.includes("débito"))) deveEmitirNfce = true
@@ -1579,7 +1579,7 @@ const selecionarCliente = (cliente: any) => {
           open={showCupomDialog}
           valorTotal={valorTotalSeguro}
           troco={pagamentoFinal?.troco || 0}
-          cupomRef={cupomRef as React.RefObject<HTMLDivElement>}
+          cupomRef={cupomRef}
           empresa={empresa}
           filial={filial}
           vendaNumero={vendaNumero}
@@ -1651,7 +1651,7 @@ const selecionarCliente = (cliente: any) => {
                   <p className="text-xs font-bold text-gray-700">XML enviNFe (copie e valide no SEFAZ):</p>
                   <button
                     onClick={() => {
-                      navigator.clipboard.writeText(nfceResultado.xmlCompleto || "")
+                      navigator.clipboard.writeText(nfceResultado.xmlCompleto)
                       alert("XML copiado!")
                     }}
                     className="px-3 py-1 bg-blue-600 text-white rounded text-xs font-bold hover:bg-blue-700"

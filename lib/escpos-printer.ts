@@ -68,18 +68,12 @@ export class EscPosPrinter {
   // Conectar via Web USB API
   async connectUSB(): Promise<boolean> {
     try {
-      const usbNavigator = navigator as Navigator & {
-        usb?: {
-          requestDevice(options: { filters: Array<{ vendorId: number }> }): Promise<any>
-        }
-      }
-
-      if (!usbNavigator.usb) {
+      if (!navigator.usb) {
         throw new Error("Web USB API nao disponivel neste navegador. Use a opcao Serial.")
       }
 
       // Mostrar todos os dispositivos USB (sem filtro restritivo)
-      const device = await usbNavigator.usb.requestDevice({
+      const device = await navigator.usb.requestDevice({
         filters: [
           { vendorId: 0x0416 }, // Winbond (Epson-compatible)
           { vendorId: 0x04B8 }, // Epson
@@ -331,7 +325,7 @@ export class EscPosPrinter {
         // Encontrar endpoint OUT
         const iface = this.usbDevice.configuration?.interfaces[0]
         const alt = iface?.alternates[0]
-        const endpoint = alt?.endpoints.find((e: { direction?: string; endpointNumber: number }) => e.direction === "out")
+        const endpoint = alt?.endpoints.find(e => e.direction === "out")
 
         if (endpoint) {
           await this.usbDevice.transferOut(endpoint.endpointNumber, data)
@@ -421,8 +415,8 @@ interface DadosCupom {
     valor_total: number
   }
   itens: {
-    sequencia?: number
-    codigo_produto?: string
+    sequencia: number
+    codigo_produto: string
     descricao_produto?: string
     descricao?: string
     quantidade: number
@@ -431,7 +425,7 @@ interface DadosCupom {
     cancelado?: boolean
     status?: string
   }[]
-  operador: { nome: string; codigo?: string }
+  operador: { nome: string }
   caixa?: { numero: number }
   pagamentos?: { forma: string; valor: number }[]
   pagamento?: { forma: string; valor_pago: number; troco: number }
@@ -495,9 +489,8 @@ export function gerarCupomEscPos(dados: DadosCupom): EscPosPrinter {
   p.separator()
 
   const itensAtivos = dados.itens.filter(i => i.status !== "CANCELADO" && !i.cancelado)
-  for (let idx = 0; idx < itensAtivos.length; idx++) {
-    const item = itensAtivos[idx]
-    const seq = String(item.sequencia ?? idx + 1).padStart(2, "0")
+  for (const item of itensAtivos) {
+    const seq = String(item.sequencia).padStart(2, "0")
     const cod = (item.codigo_produto || "").substring(0, 5).padEnd(5)
     const desc = (item.descricao_produto || item.descricao || "").toUpperCase().substring(0, 14).padEnd(14)
     const qtd = String(Number(item.quantidade).toFixed(0)).padStart(3)

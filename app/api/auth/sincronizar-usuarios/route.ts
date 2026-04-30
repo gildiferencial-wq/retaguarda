@@ -27,13 +27,7 @@ export async function POST(request: Request) {
       return NextResponse.json({ error: fetchError.message }, { status: 500 })
     }
 
-    type ResultadoSincronizacao = {
-      email: string
-      status: string
-      auth_id?: string
-    }
-
-    const resultados: ResultadoSincronizacao[] = []
+    const resultados = []
     const senhaDefault = "Mudar@123" // Senha padrão que deve ser alterada
 
     for (const usuario of usuarios || []) {

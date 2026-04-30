@@ -11,7 +11,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Dialog, DialogContent, DialogDescription, DialogFooter, DialogHeader, DialogTitle } from "@/components/ui/dialog"
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select"
 import { ArrowLeft, Check, X, Settings, RefreshCw, Link2, Unlink, Store, ShoppingCart, Package, TrendingUp, AlertCircle, ExternalLink } from "lucide-react"
-import { createBrowserClient } from "@/lib/supabase/client"
+import { createBrowserClient } from "@supabase/ssr"
 import { useToast } from "@/hooks/use-toast"
 import Link from "next/link"
 
@@ -117,7 +117,10 @@ export default function MarketplacesPage() {
   const [saving, setSaving] = useState(false)
   const [syncing, setSyncing] = useState<string | null>(null)
   
-  const supabase = createBrowserClient()
+  const supabase = createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
   const { toast } = useToast()
 
   useEffect(() => {

@@ -1,31 +1,25 @@
-import { createClient, type SupabaseClient } from "@supabase/supabase-js"
-import {
-  getSupabaseServiceRoleKey,
-  getSupabaseUrl,
-  tryGetSupabaseServiceRoleKey,
-  tryGetSupabaseUrl,
-} from "@/lib/supabase/config"
-
-const adminClientOptions = {
-  auth: {
-    autoRefreshToken: false,
-    persistSession: false,
-  },
-} as const
+import { createClient } from "@supabase/supabase-js"
 
 // Cliente admin com service_role_key - bypassa RLS
 // Usar APENAS no servidor para operacoes administrativas
-export function createAdminClient(): SupabaseClient {
-  const supabaseUrl = getSupabaseUrl()
-  const supabaseServiceKey = getSupabaseServiceRoleKey()
+export function createAdminClient() {
+  const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL || process.env.SUPABASE_URL
+  // Tentar diferentes nomes de variavel para service key
+  const supabaseServiceKey = 
+    process.env.SUPABASE_SERVICE_ROLE_KEY || 
+    process.env.SUPABASE_SECRET_KEY ||
+    process.env.SUPABASE_SERVICE_KEY
 
-  return createClient(supabaseUrl, supabaseServiceKey, adminClientOptions)
-}
+  if (!supabaseUrl || !supabaseServiceKey) {
+    console.error("[v0] Admin Client - URL:", supabaseUrl ? "OK" : "FALTA")
+    console.error("[v0] Admin Client - Key:", supabaseServiceKey ? "OK" : "FALTA")
+    throw new Error("Variaveis de ambiente Supabase Admin nao configuradas")
+  }
 
-/** Para rotas que precisam compilar sem .env (ex.: `next build` em CI); retorna null se faltar URL ou service key. */
-export function tryCreateAdminClient(): SupabaseClient | null {
-  const supabaseUrl = tryGetSupabaseUrl()
-  const supabaseServiceKey = tryGetSupabaseServiceRoleKey()
-  if (!supabaseUrl || !supabaseServiceKey) return null
-  return createClient(supabaseUrl, supabaseServiceKey, adminClientOptions)
+  return createClient(supabaseUrl, supabaseServiceKey, {
+    auth: {
+      autoRefreshToken: false,
+      persistSession: false,
+    },
+  })
 }

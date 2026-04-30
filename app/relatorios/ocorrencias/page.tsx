@@ -131,7 +131,7 @@ export default async function RelatorioOcorrenciasPage() {
                       <Icon className={`h-5 w-5 ${getTipoColor(tipo)}`} />
                       <span className="font-medium">{tipo.replace("_", " ")}</span>
                     </div>
-                    <Badge variant="outline">{String(quantidade)}</Badge>
+                    <Badge variant="outline">{quantidade}</Badge>
                   </div>
                 )
               })}

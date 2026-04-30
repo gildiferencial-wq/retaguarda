@@ -1516,7 +1516,7 @@ export default function ImportarXMLPage() {
               autoFocus
               className="flex-1"
             />
-            <Button onClick={() => consultarProdutos()} disabled={buscandoProduto}>
+            <Button onClick={consultarProdutos} disabled={buscandoProduto}>
               {buscandoProduto ? <Loader2 className="h-4 w-4 animate-spin" /> : <Search className="h-4 w-4" />}
             </Button>
           </div>

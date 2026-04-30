@@ -39,8 +39,6 @@ interface Operador {
   empresa_id: string
   filial_id?: string
   filial?: Filial
-  /** Relação Supabase pode vir como objeto único ou lista */
-  filiais?: Filial | Filial[]
 }
 
 interface Filial {
@@ -63,14 +61,6 @@ interface Empresa {
   id?: string
   razao_social?: string
   nome_fantasia?: string
-  cnpj?: string
-  inscricao_estadual?: string
-  endereco?: string
-  bairro?: string
-  cidade?: string
-  uf?: string
-  telefone?: string
-  usar_nfce?: boolean
   logotipo?: string | null
 }
 
@@ -81,7 +71,6 @@ interface Caixa {
   valor_abertura: number
   empresa_id?: string
   filial_id?: string
-  data_abertura?: string
   divergencia_abertura?: boolean
 }
 
@@ -102,10 +91,6 @@ interface ItemVenda {
   preco_unitario: number
   desconto: number
   preco_final: number
-  preco_total?: number
-  total?: number
-  venda_id?: string | null
-  codigo_produto?: string
   cfop?: string
   cst_icms?: string
   aliquota_icms?: number
@@ -1238,7 +1223,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
       setUltimoProdutoAdicionado(itemInserido)
     } catch (err) {
       console.error("[v0] Erro ao adicionar item:", err)
-      alert(`Erro ao adicionar item: ${err instanceof Error ? err.message : "Erro desconhecido"}`)
+      alert(`Erro ao adicionar item: ${err.message || "Erro desconhecido"}`)
     } finally {
       setLoading(false)
     }
@@ -1477,7 +1462,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
       setUltimoProdutoAdicionado(itemInserido)
     } catch (err) {
       console.error("[v0] Erro ao adicionar item com preço customizado:", err)
-      alert(`Erro ao adicionar item: ${err instanceof Error ? err.message : "Erro desconhecido"}`)
+      alert(`Erro ao adicionar item: ${err.message || "Erro desconhecido"}`)
     } finally {
       setLoading(false)
     }
@@ -1766,15 +1751,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
         const supabase = (await import("@/lib/supabase/client")).createBrowserClient()
         
         // Tentar buscar por venda_id primeiro
-        type NFAssinatura = {
-          xml_assinado?: string | null
-          chave_acesso?: string | null
-          protocolo_autorizacao?: string | null
-          numero?: string | number | null
-          serie?: string | number | null
-          qrcode_url?: string | null
-        }
-        let notaFiscal: NFAssinatura | null = null
+        let notaFiscal = null
         const { data: nfPorVenda } = await supabase
           .from("notas_fiscais")
           .select("xml_assinado, chave_acesso, protocolo_autorizacao, numero, serie, qrcode_url")
@@ -1844,13 +1821,10 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
             caixa: { numero: cupom.caixas?.numero || caixa?.numero || 1 },
             troco: 0,
             nfce: {
-              chave_acesso: notaFiscal.chave_acesso ?? undefined,
-              protocolo: notaFiscal.protocolo_autorizacao ?? undefined,
-              numero:
-                notaFiscal.numero === null || notaFiscal.numero === undefined
-                  ? undefined
-                  : Number(notaFiscal.numero),
-              qrcode_url: notaFiscal.qrcode_url ?? undefined,
+              chave_acesso: notaFiscal.chave_acesso,
+              protocolo: notaFiscal.protocolo_autorizacao,
+              numero: notaFiscal.numero,
+              qrcode_url: notaFiscal.qrcode_url
             }
           })
           await imprimirCupomViaPasta(numeroArquivo, cupomTxt + "\n\n*** REIMPRESSAO ***\n", "txt")
@@ -1932,13 +1906,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
         
         if (printer && gerarCupomFn) {
           const cupomEscPos = gerarCupomFn({
-            empresa: {
-              razao_social: empresa?.razao_social ?? empresa?.nome_fantasia ?? "",
-              nome_fantasia: empresa?.nome_fantasia,
-              cnpj: empresa?.cnpj ?? "",
-              inscricao_estadual: empresa?.inscricao_estadual,
-              telefone: empresa?.telefone,
-            },
+            empresa: empresa || {},
             filial: filial || undefined,
             venda: {
               numero: cupom.numero_cupom || 0,
@@ -1957,10 +1925,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
               const formaPag = formasPagamento.find((f: any) => f.id === pag.forma_pagamento_id)
               return { forma: formaPag?.descricao || "PAGAMENTO", valor: Number(pag.valor) }
             }),
-            operador: {
-              nome: cupom.operadores?.nome || operador?.nome || "",
-              codigo: cupom.operadores?.codigo ?? operador?.codigo ?? "",
-            },
+            operador: { nome: cupom.operadores?.nome || operador?.nome || "", codigo: cupom.operadores?.codigo || operador?.codigo || "" },
             caixa: { numero: cupom.caixas?.numero || caixa?.numero || 1 },
           })
           
@@ -1969,7 +1934,7 @@ function PDVInterface({ operadorInicial, empresaInicial, formasPagamento: formas
           cupomEscPos.textLine("      *** REIMPRESSAO ***")
           cupomEscPos.cut()
           
-          await printer.sendRaw(cupomEscPos.getBuffer())
+          await printer.print(cupomEscPos.getData())
           setShowReimprimirDialog(false)
           return
         }
@@ -2401,12 +2366,12 @@ setStatusVenda("FINALIZADO")
   }, 500)
   }
 
-  /** DescontoDialog já persiste em `vendas_itens`; aqui só sincroniza estado e totais da venda. */
-  const handleDescontoSucesso = async (itemId: string, descontoValor?: number, tipoDesconto?: "PERCENTUAL" | "VALOR") => {
+  const handleDescontoSucesso = async (itemId: string, descontoValor: number, tipoDesconto: "PERCENTUAL" | "VALOR") => {
     console.log("[v0] Desconto aplicado com sucesso:", { itemId, descontoValor, tipoDesconto })
 
     const supabase = createClient()
 
+    // Obter o item atualizado do banco de dados
     const { data: itemOriginal, error: errorFetch } = await supabase
       .from("vendas_itens")
       .select("*")
@@ -2414,45 +2379,77 @@ setStatusVenda("FINALIZADO")
       .single()
 
     if (errorFetch || !itemOriginal) {
-      console.error("[v0] Erro ao buscar item após desconto:", errorFetch)
+      console.error("[v0] Erro ao buscar item original para calcular desconto:", errorFetch)
       alert("Erro ao processar desconto.")
       return
     }
 
-    setItens((prevItens) => {
-      const next = prevItens.map((i) =>
+    let novoDescontoValor = itemOriginal.desconto
+    let novoPrecoFinal = itemOriginal.preco_final
+
+    if (tipoDesconto === "VALOR") {
+      novoDescontoValor = itemOriginal.desconto + descontoValor
+      novoPrecoFinal = itemOriginal.preco_total - novoDescontoValor
+    } else {
+      // PERCENTUAL
+      const descontoPercentual = descontoValor / 100
+      const valorDescontoCalculado = itemOriginal.preco_total * descontoPercentual
+      novoDescontoValor = itemOriginal.desconto + valorDescontoCalculado
+      novoPrecoFinal = itemOriginal.preco_total - novoDescontoValor
+    }
+
+    // Validar se o preço final não é negativo
+    if (novoPrecoFinal < 0) {
+      alert("O valor do desconto não pode ser maior que o preço total do item.")
+      return
+    }
+
+    const { error } = await supabase
+      .from("vendas_itens")
+      .update({
+        desconto: novoDescontoValor,
+        preco_final: novoPrecoFinal,
+      })
+      .eq("id", itemId)
+
+    if (error) {
+      console.error("[v0] Erro ao atualizar desconto no item:", error)
+      alert("Erro ao salvar o desconto.")
+      return
+    }
+
+    // Atualizar a lista de itens no estado
+    setItens((prevItens) =>
+      prevItens.map((i) =>
         i.id === itemId
           ? {
               ...i,
-              desconto: Number(itemOriginal.desconto ?? 0),
-              preco_final: Number(itemOriginal.preco_final ?? 0),
-              preco_total:
-                itemOriginal.preco_total != null ? Number(itemOriginal.preco_total) : i.preco_total,
+              desconto: novoDescontoValor,
+              preco_final: novoPrecoFinal,
             }
           : i,
-      )
-      const lineSubtotal = (row: ItemVenda) =>
-        Number(row.preco_total != null ? row.preco_total : row.quantidade * row.preco_unitario)
-      const currentSubtotal = next.reduce((sum, item) => sum + lineSubtotal(item), 0)
-      const currentTotalDiscount = next.reduce((sum, item) => sum + Number(item.desconto || 0), 0)
-      const currentTotal = currentSubtotal - currentTotalDiscount
-      const vid = vendaIdRef.current ?? vendaId
-      queueMicrotask(() => {
-        if (!vid) return
-        void supabase
-          .from("vendas")
-          .update({
-            valor_subtotal: currentSubtotal,
-            valor_desconto: currentTotalDiscount,
-            valor_total: currentTotal,
-          })
-          .eq("id", vid)
+      ),
+    )
+
+    // Recalcular e atualizar o total da venda no banco
+    const updatedItens = itens.map((i) =>
+      i.id === itemId ? { ...i, desconto: novoDescontoValor, preco_final: novoPrecoFinal } : i,
+    )
+    const currentSubtotal = updatedItens.reduce((sum, item) => sum + item.preco_total, 0)
+    const currentTotalDiscount = updatedItens.reduce((sum, item) => sum + item.desconto, 0)
+    const currentTotal = currentSubtotal - currentTotalDiscount
+
+    await supabase
+      .from("vendas")
+      .update({
+        valor_subtotal: currentSubtotal,
+        valor_desconto: currentTotalDiscount,
+        valor_total: currentTotal,
       })
-      return next
-    })
+      .eq("id", vendaId!)
 
     setShowDescontoDialog(false)
-    setItemSelecionado(null)
+    setItemSelecionado(null) // Limpar seleção após aplicar desconto
   }
 
   const carregarDados = async () => {
@@ -2689,7 +2686,7 @@ setStatusVenda("FINALIZADO")
             <div className="absolute inset-0 z-50 flex flex-col">
               <div className="flex-1 overflow-hidden">
                 <FinalizarVendaDialog
-                  vendaId={(vendaIdRef.current ?? vendaId ?? itens[0]?.venda_id)!}
+                  vendaId={vendaIdRef.current || vendaId || itens[0]?.venda_id}
                   valorTotal={descontoTotalAplicado > 0 ? subtotalOriginal - descontoTotalAplicado : subtotalOriginal}
                   valorSubtotal={subtotalOriginal}
                   valorDesconto={descontoTotalAplicado}
@@ -2732,7 +2729,7 @@ setStatusVenda("FINALIZADO")
         <ComandasTouch
           empresaId={operador.empresa_id}
       filialId={operador.filial_id || ""}
-      filialNome={(Array.isArray(operador.filiais) ? operador.filiais[0] : operador.filiais)?.nome || operador.filial?.nome || ""}
+      filialNome={operador.filiais?.nome || ""}
       operadorId={operador.id}
       operadorNome={operador.nome}
       onClose={() => setShowComandasTouch(false)}
@@ -2861,7 +2858,7 @@ setStatusVenda("FINALIZADO")
             {!showFinalizarDialog && (
               (logoConfigPdv || empresa.logotipo) ? (
                 <img
-                  src={[logoConfigPdv, empresa.logotipo ?? undefined].filter(Boolean)[0] as string}
+                  src={logoConfigPdv || empresa.logotipo}
                   alt="Logo da Empresa"
                   className="max-w-[80%] max-h-[80%] object-contain"
                   style={{ maxWidth: "300px", maxHeight: "200px" }}
@@ -3091,9 +3088,7 @@ setStatusVenda("FINALIZADO")
       <DescontoCupomDialog
         open={showDescontoCupomDialog}
         onOpenChange={setShowDescontoCupomDialog}
-        totalCupom={itens
-          .filter((i) => !i.cancelado)
-          .reduce((acc, i) => acc + Number(i.total ?? i.preco_total ?? i.preco_final ?? 0), 0)}
+        totalCupom={itens.filter((i) => !i.cancelado).reduce((acc, i) => acc + i.total, 0)}
         onAplicarDesconto={aplicarDescontoCupom}
       />
 
@@ -3371,7 +3366,7 @@ setStatusVenda("FINALIZADO")
                 .limit(1)
               let seqInicial = (itensExistentes && itensExistentes.length > 0) ? itensExistentes[0].sequencia + 1 : 1
 
-              const itensParaInserir: Record<string, unknown>[] = []
+              const itensParaInserir = []
               for (const itemImport of itensImportados) {
                 // Buscar primeiro por produto_id, depois por codigo
                 const prod = produtosPorId[itemImport.produto_id] || produtosPorCodigo[itemImport.codigo]

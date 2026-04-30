@@ -15,7 +15,6 @@ import { Badge } from "@/components/ui/badge"
 
 interface ContaReceber {
   id: number
-  empresa_id?: string
   titulo: string
   numero_bancario?: string
   data_emissao: string
@@ -29,7 +28,6 @@ interface ContaReceber {
   situacao?: string
   observacao?: string
   forma_pagamento?: string
-  forma_pagamento_id?: string
   local_cobranca?: string
   local_cobranca_id?: string
   filial_id?: string

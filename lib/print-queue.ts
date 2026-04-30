@@ -63,12 +63,6 @@ interface DadosCupom {
       codigo_barras?: string
       descricao_abreviada?: string
     } | null
-    descricao_produto?: string
-    descricao?: string
-    nome?: string
-    codigo?: string
-    status?: string
-    cancelado?: boolean
     quantidade: number
     preco_unitario: number
     valor_total: number

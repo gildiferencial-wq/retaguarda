@@ -28,7 +28,6 @@ function getVencimentoColor(dataVencimento: string): string {
 
 interface Conta {
   id: number
-  empresa_id?: string
   filial_id: string
   documento: string
   numero_nf: string | null
@@ -44,11 +43,6 @@ interface Conta {
   acrescimos: number
   situacao: string
   ativo: boolean
-  local_cobranca_id?: string | null
-  local_pagamento_id?: string | null
-  forma_pagamento_id?: string | null
-  tipo_despesa_id?: string | null
-  locais_cobranca?: { nome?: string | null } | null
   selecionado_pagamento?: boolean
   codigo_barras_pix?: string | null
   filiais?: { nome: string; codigo: string }

@@ -113,7 +113,6 @@ interface ContaPagarSelecionada {
   juros: number
   acrescimos: number
   codigo_barras_pix: string | null
-  local_cobranca_nome?: string | null
 }
 
 // Componente principal com Suspense para useSearchParams

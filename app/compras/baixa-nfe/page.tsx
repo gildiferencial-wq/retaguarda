@@ -232,13 +232,9 @@ export default function BaixaNFePage() {
       supabase.from("nfe_entrada").select("fornecedor_id, fornecedor_nome").eq("empresa_id", empresaId)
         .then(({ data }) => {
           if (data) {
-            const uniqueFornecedores = Array.from(
-              new Map<string, { id: string; nome: string }>(
-                data
-                  .filter((n: any) => n.fornecedor_nome)
-                  .map((n: any) => [n.fornecedor_nome, { id: String(n.fornecedor_id || n.fornecedor_nome), nome: n.fornecedor_nome }]),
-              ).values(),
-            )
+            const uniqueFornecedores = Array.from(new Map(
+              data.filter(n => n.fornecedor_nome).map(n => [n.fornecedor_nome, { id: n.fornecedor_id || n.fornecedor_nome, nome: n.fornecedor_nome }])
+            ).values())
             setFornecedores(uniqueFornecedores.sort((a, b) => a.nome.localeCompare(b.nome)))
           }
         })
@@ -766,7 +762,7 @@ export default function BaixaNFePage() {
       // Buscar descrições, código de barras e verificar se já existe vinculação cadastrada
       const itensComProdutos = await Promise.all(
         data.map(async (item) => {
-          let produtoInfo: { descricao?: string; codigo_barras?: string } | null = null
+          let produtoInfo = null
           let vinculacaoExistente = false
           
           // Se já está vinculado, buscar dados do produto
@@ -797,7 +793,7 @@ export default function BaixaNFePage() {
             
             if (vinculacao?.produto_id) {
               vinculacaoExistente = true
-              produtoInfo = ((vinculacao as any).produtos as { descricao?: string; codigo_barras?: string } | undefined) || null
+              produtoInfo = (vinculacao as any).produtos
               
               // ATUALIZAR AUTOMATICAMENTE o item da NFe com a vinculação existente
               await supabase

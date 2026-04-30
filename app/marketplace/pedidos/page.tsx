@@ -17,7 +17,7 @@ import {
   Truck, Package, CheckCircle2, XCircle, Clock, AlertTriangle,
   ShoppingCart, Store, Printer, Download, Tag, MapPin
 } from "lucide-react"
-import { createBrowserClient } from "@/lib/supabase/client"
+import { createBrowserClient } from "@supabase/ssr"
 import { useToast } from "@/hooks/use-toast"
 import Link from "next/link"
 
@@ -116,7 +116,10 @@ export default function MarketplacePedidosPage() {
   const [pedidoSelecionado, setPedidoSelecionado] = useState<MarketplacePedido | null>(null)
   const [syncing, setSyncing] = useState(false)
   
-  const supabase = createBrowserClient()
+  const supabase = createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
   const { toast } = useToast()
 
   useEffect(() => {

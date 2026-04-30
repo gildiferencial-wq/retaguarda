@@ -18,7 +18,6 @@ interface PedidoOnline {
   status: string
   created_at: string
   observacoes?: string
-  origem?: string
   pedidos_online_itens: {
     id: string
     produto_id: string

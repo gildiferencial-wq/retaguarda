@@ -1,14 +1,14 @@
 import React from "react"
 import type { Metadata } from "next"
+import { createClient } from "@supabase/supabase-js"
 import { notFound } from "next/navigation"
-import { tryCreateAdminClient } from "@/lib/supabase/admin"
+
+const supabaseAdmin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+)
 
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const supabaseAdmin = tryCreateAdminClient()
-  if (!supabaseAdmin) {
-    return { title: "Loja Online" }
-  }
-
   const { slug } = await params
   const { data: empresa } = await supabaseAdmin
     .from("empresas")
@@ -34,11 +34,6 @@ export default async function LojaLayout({
   children: React.ReactNode
   params: Promise<{ slug: string }>
 }) {
-  const supabaseAdmin = tryCreateAdminClient()
-  if (!supabaseAdmin) {
-    notFound()
-  }
-
   const { slug } = await params
 
   const { data: empresa } = await supabaseAdmin

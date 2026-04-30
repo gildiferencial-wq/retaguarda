@@ -140,8 +140,6 @@ export default function ParametrosCompartilhamentoPage() {
           formas_pagamento_compartilhado: true,
           tabelas_precos_compartilhado: true,
           condicoes_faturamento_compartilhado: true,
-          despesas_compartilhado: true,
-          locais_cobranca_compartilhado: true,
           atalho_caixa_pdv: false,
           usa_comanda: false,
           usa_producao: false,

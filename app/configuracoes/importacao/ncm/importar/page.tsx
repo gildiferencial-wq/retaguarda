@@ -178,7 +178,7 @@ export default function ImportarNCMPage() {
         const endIdx = Math.min(startIdx + BATCH_SIZE, total)
         const batchData = jsonData.slice(startIdx, endIdx)
 
-        const ncmsToInsert: { codigo: string; descricao: string; ativo: boolean }[] = []
+        const ncmsToInsert = []
 
         for (let i = 0; i < batchData.length; i++) {
           const row = batchData[i]

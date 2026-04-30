@@ -92,7 +92,6 @@ export default function PosicaoEstoquePage() {
   const [conferencias, setConferencias] = useState<any[]>([])
   const [tiposMovimentacao, setTiposMovimentacao] = useState<{id: string; descricao: string}[]>([])
   const [tipoMovSelecionado, setTipoMovSelecionado] = useState<string>("")
-  const produtosSelecionados: Produto[] = []
 
   useEffect(() => {
     carregarDadosIniciais()

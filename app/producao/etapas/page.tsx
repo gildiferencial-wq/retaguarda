@@ -58,7 +58,7 @@ export default function CadastroEtapasPage() {
   const [legendaFoto, setLegendaFoto] = useState("")
   const [fotoExpandida, setFotoExpandida] = useState<EtapaFoto | null>(null)
   const [fotoIndex, setFotoIndex] = useState(0)
-  const [fotosSelecionadas, setFotosSelecionadas] = useState<number[]>([])
+  const [fotosSelecionadas, setFotosSelecionadas] = useState<string[]>([])
 
   useEffect(() => {
     const init = async () => {
@@ -325,7 +325,7 @@ export default function CadastroEtapasPage() {
     }
   }
 
-const compartilharWhatsApp = async (fotosIds: number[]) => {
+const compartilharWhatsApp = async (fotosIds: string[]) => {
     const fotosParaEnviar = fotos.filter(f => fotosIds.includes(f.id))
     if (fotosParaEnviar.length === 0) return
 

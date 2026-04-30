@@ -15,7 +15,6 @@ interface Romaneio {
   peso_total: number
   valor_total: number
   data_romaneio: string
-  created_at?: string
 }
 
 interface RomaneioPedido {
@@ -218,7 +217,7 @@ function ImprimirRomaneioContent() {
         <div className="border-2 border-black p-4 mb-6">
           <div className="text-center border-b-2 border-black pb-3 mb-3">
             <h1 className="text-2xl font-bold">ROMANEIO DE ENTREGA #{romaneio.numero_romaneio}</h1>
-            <p className="text-sm">Data: {new Date((romaneio.data_romaneio || romaneio.created_at || new Date().toISOString())).toLocaleDateString("pt-BR")}</p>
+            <p className="text-sm">Data: {new Date(romaneio.data_romaneio || romaneio.created_at).toLocaleDateString("pt-BR")}</p>
             {romaneio.motorista_nome && (
               <p className="font-medium">Motorista: {romaneio.motorista_nome}</p>
             )}

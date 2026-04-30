@@ -17,7 +17,6 @@ interface Movimentacao {
   created_at: string
   origem?: string
   origem_id?: string
-  numero_lote?: string
   numero_documento?: string
   observacao?: string
   produtos?: {

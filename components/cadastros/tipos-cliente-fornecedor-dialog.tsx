@@ -26,8 +26,6 @@ interface TiposClienteFornecedorDialogProps {
   onTipoAdicionado?: () => void
 }
 
-type TipoClassificacao = "CLIENTE" | "FORNECEDOR" | "AMBOS"
-
 export function TiposClienteFornecedorDialog({
   open,
   onClose,
@@ -38,16 +36,8 @@ export function TiposClienteFornecedorDialog({
   const [tipos, setTipos] = useState<Tipo[]>([])
   const [loading, setLoading] = useState(true)
   const [editandoId, setEditandoId] = useState<string | null>(null)
-  const [novoTipo, setNovoTipo] = useState<{ codigo: string; nome: string; tipo: TipoClassificacao }>({
-    codigo: "",
-    nome: "",
-    tipo: filtroTipo || "AMBOS",
-  })
-  const [editForm, setEditForm] = useState<{ codigo: string; nome: string; tipo: TipoClassificacao }>({
-    codigo: "",
-    nome: "",
-    tipo: "AMBOS",
-  })
+  const [novoTipo, setNovoTipo] = useState({ codigo: "", nome: "", tipo: filtroTipo || "AMBOS" as const })
+  const [editForm, setEditForm] = useState({ codigo: "", nome: "", tipo: "AMBOS" as const })
   const [adicionando, setAdicionando] = useState(false)
 
   const supabase = createClient()

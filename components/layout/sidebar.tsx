@@ -146,11 +146,11 @@ export function Sidebar() {
         if (!user) return
         
         // Verifica se o localStorage tem dados do MESMO usuário
-        let operador: { id?: string; nome?: string; funcao?: string; empresa_id?: string } | null = null
+        let operador = null
         const operadorStr = localStorage.getItem("operador")
         
         if (operadorStr) {
-          const operadorCache = JSON.parse(operadorStr) as { id?: string; nome?: string; funcao?: string; empresa_id?: string }
+          const operadorCache = JSON.parse(operadorStr)
           // Só usa o cache se for do mesmo usuário autenticado
           if (operadorCache.id === user.id) {
             operador = operadorCache

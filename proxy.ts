@@ -14,9 +14,7 @@ export async function proxy(request: NextRequest) {
   return await updateSession(request)
 }
 
-export async function middleware(request: NextRequest) {
-  return proxy(request)
-}
+export const middleware = proxy
 
 export const config = {
   matcher: [

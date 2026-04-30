@@ -202,19 +202,7 @@ export async function PUT(request: Request) {
       }
     }
 
-    type ResultadoMovimentacao = {
-      produto_id: string
-      estoque_anterior?: number
-      estoque_atual?: number
-      erro_update?: string
-      erro_historico?: string
-      historico_id?: string
-      estoque_filial?: number
-      estoque_global?: number
-      ok?: boolean
-    }
-
-    const resultados: ResultadoMovimentacao[] = []
+    const resultados = []
 
     for (const item of itens) {
       const { produto_id, quantidade } = item

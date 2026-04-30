@@ -24,9 +24,6 @@ interface NFeEntrada {
   status: string
   status_vinculacao: string
   natureza_operacao: string
-  empresa_id?: string
-  filial_id?: string
-  fornecedor_id?: string
 }
 
 interface NFeItem {

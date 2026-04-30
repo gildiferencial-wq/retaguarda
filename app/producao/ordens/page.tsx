@@ -63,12 +63,8 @@ interface ProdutoAcabado {
 interface Ordem {
   id: string
   numero: number
-  sufixo?: string
   descricao: string
-  produto_codigo?: string
-  produto_descricao?: string
   produto_id?: string
-  ordem_mae_id?: string | null
   status: string
   quantidade_solicitada: number
   quantidade_produzida: number

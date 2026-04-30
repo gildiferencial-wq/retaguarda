@@ -742,7 +742,6 @@ export default function ConfiguracoesEstoquePage() {
         cst_icms_id: "",
         cst_pis_id: "",
         cst_cofins_id: "",
-        cst_ipi_id: "",
         cfop_id: "",
         aliquota_icms: "",
         aliquota_pis: "",

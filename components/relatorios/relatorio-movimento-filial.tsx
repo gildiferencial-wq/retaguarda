@@ -25,10 +25,9 @@ interface Props {
   empresaId: string
   filialId?: string
   filialNome: string
-  produtoIds?: string[]
 }
 
-export function RelatorioMovimentoFilial({ empresaId, filialId, filialNome, produtoIds }: Props) {
+export function RelatorioMovimentoFilial({ empresaId, filialId, filialNome }: Props) {
   const [loading, setLoading] = useState(true)
   const [movimentacoes, setMovimentacoes] = useState<Movimentacao[]>([])
   const [error, setError] = useState<string | null>(null)
@@ -59,9 +58,6 @@ export function RelatorioMovimentoFilial({ empresaId, filialId, filialNome, prod
         if (filialId) {
           query = query.eq("filial_id", filialId)
         }
-        if (produtoIds && produtoIds.length > 0) {
-          query = query.in("produto_id", produtoIds)
-        }
         
         const { data, error: queryError } = await query.limit(5000)
         
@@ -77,7 +73,7 @@ export function RelatorioMovimentoFilial({ empresaId, filialId, filialNome, prod
     }
     
     carregarDados()
-  }, [empresaId, filialId, produtoIds])
+  }, [empresaId, filialId])
 
   // Agrupar por produto e calcular totais
   const produtosMovimentados = useMemo(() => {

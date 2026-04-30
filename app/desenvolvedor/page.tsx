@@ -163,7 +163,7 @@ function DesenvolvedorPage() {
 
   function gerarChaveLicenca(): string {
     const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789"
-    const partes: string[] = []
+    const partes = []
     for (let i = 0; i < 4; i++) {
       let parte = ""
       for (let j = 0; j < 4; j++) {

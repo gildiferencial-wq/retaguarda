@@ -1,16 +1,17 @@
 import { LojaClient } from "./loja-client"
-import type { SupabaseClient } from "@supabase/supabase-js"
+import { createClient } from "@supabase/supabase-js"
 import { notFound } from "next/navigation"
-import { tryCreateAdminClient } from "@/lib/supabase/admin"
 
 export const dynamic = "force-dynamic"
+
+const supabaseAdmin = createClient(
+  process.env.NEXT_PUBLIC_SUPABASE_URL!,
+  process.env.SUPABASE_SERVICE_ROLE_KEY!
+)
 
 export default async function LojaPage({
   params,
 }: { params: Promise<{ slug: string }> }) {
-  const supabaseAdmin = tryCreateAdminClient()
-  if (!supabaseAdmin) return notFound()
-
   const { slug } = await params
 
   // 1. Buscar empresa pelo slug
@@ -30,17 +31,13 @@ export default async function LojaPage({
 
     if (!emp2) return notFound()
 
-    return await renderLoja(supabaseAdmin, emp2, slug)
+    return await renderLoja(emp2, slug)
   }
 
-  return await renderLoja(supabaseAdmin, empresa, slug)
+  return await renderLoja(empresa, slug)
 }
 
-async function renderLoja(
-  supabaseAdmin: SupabaseClient,
-  empresa: any,
-  slug: string
-) {
+async function renderLoja(empresa: any, slug: string) {
   // 2. Buscar filiais
   const { data: filiais } = await supabaseAdmin
     .from("filiais")

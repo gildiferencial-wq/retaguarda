@@ -36,26 +36,9 @@ export async function GET(request: Request, { params }: { params: Promise<{ id: 
   // Enriquecer com dados do produto (buscar codigo_barras, unidade e preco_custo atualizado)
   // Nota: produto_id na tabela transferencias_filiais_itens é bigint, mas produtos.id é uuid
   // Então buscamos pelo codigo do produto ao invés do id
-  type ItemTransferenciaEnriquecido = {
-    produto_codigo: string
-    produto_descricao: string
-    produto_codigo_barras: string
-    produto_unidade: string
-    preco_custo: number
-    valor_total: number
-    [key: string]: any
-  }
-
-  const itens: ItemTransferenciaEnriquecido[] = []
+  const itens = []
   for (const item of (itensRaw || [])) {
-    let produto: {
-      id: string
-      codigo: string
-      codigo_barras: string | null
-      descricao: string
-      unidade: string | null
-      preco_custo: number | null
-    } | null = null
+    let produto = null
     if (item.produto_codigo) {
       const { data } = await supabase
         .from("produtos")

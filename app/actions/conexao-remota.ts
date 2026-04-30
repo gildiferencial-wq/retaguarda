@@ -70,7 +70,7 @@ export async function solicitarConexao(codigoAcesso: string | null, nomeTerminal
     const supabase = await createClient()
 
     // Verificar código ou senha
-    let conviteValido: { id: number } | null = null
+    let conviteValido = null
     if (codigoAcesso) {
       const { data } = await supabase
         .from("convites_conexao")

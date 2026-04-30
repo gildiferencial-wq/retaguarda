@@ -115,7 +115,7 @@ export default async function RelatorioApontamentosPage({
 
       <main className="container mx-auto p-6">
         <RelatorioApontamentosInterface 
-          apontamentos={(apontamentos || []) as any} 
+          apontamentos={apontamentos || []} 
           dataInicio={dataInicio} 
           dataFim={dataFim}
           etapas={etapasUnicas}

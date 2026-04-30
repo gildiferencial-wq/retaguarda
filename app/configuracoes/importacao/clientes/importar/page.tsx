@@ -167,7 +167,7 @@ export default function ImportarClientesPage() {
         }
 
         // Buscar vendedor_id pelo codigo_vendedor
-        let vendedorId: string | null = null
+        let vendedorId = null
         if (linha.codigo_vendedor) {
           const codigoVendedor = Number.parseInt(String(linha.codigo_vendedor))
           vendedorId = mapaVendedores[codigoVendedor] || null

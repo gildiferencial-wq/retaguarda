@@ -49,9 +49,6 @@ interface Empresa {
   razao_social?: string
   nome_fantasia?: string
   logotipo?: string | null
-  usar_nfce?: boolean
-  cnpj?: string
-  telefone?: string
 }
 
 interface Caixa {
@@ -74,8 +71,6 @@ interface ItemVenda {
   produto_id: string
   codigo: string
   descricao_produto: string
-  /** Alguns fluxos usam `descricao` no lugar do nome completo da coluna */
-  descricao?: string
   quantidade: number
   preco_unitario: number
   desconto: number
@@ -880,7 +875,7 @@ console.log("[v0] PDV Mobile - Criando nova venda...")
     desconto: 0,
     acrescimo: 0,
     total: totalVenda,
-    forma_pagamento: formasPagamento.find(f => f.id === formaPagamentoSelecionada)?.descricao || "",
+    forma_pagamento: formasPagamento.find(f => f.id === formaPagamentoSelecionada)?.nome || "",
     consumidor_cpf_cnpj: cpfConsumidor || "",
     emitiu_nfce: nfceData.emitida,
     nfce_numero: nfceData.numero,

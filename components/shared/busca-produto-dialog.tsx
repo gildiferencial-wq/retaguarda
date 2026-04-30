@@ -17,8 +17,6 @@ export type Produto = {
   preco_venda: number
   preco_custo?: number
   preco_oferta?: number
-  data_inicio_oferta?: string | null
-  data_fim_oferta?: string | null
   estoque_atual?: number
   unidade?: string
   empresa_id?: string

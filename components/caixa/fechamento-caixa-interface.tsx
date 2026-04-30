@@ -644,9 +644,9 @@ export function FechamentoCaixaInterface({
   
   // Função que executa o fechamento após confirmação do valor na gaveta
   const executarFechamento = async (valorGaveta: number) => {
-    const temDiferencaFechamento = diferencas.some(d => Math.abs(d.diferenca) > 0.01)
+    const temDiferenca = Object.values(resumoPorTipo).some(r => Math.abs(r.diferenca) > 0.01)
     
-    if (temDiferencaFechamento) {
+    if (temDiferenca) {
       const confirmar = confirm(
         "Existem diferenças nos recebimentos. Deseja continuar com o fechamento?"
       )
@@ -847,15 +847,15 @@ export function FechamentoCaixaInterface({
                 valorAbertura: valorAbertura,
                 valorFechamento: valorDinheiroInformado,
                 totalVendas: totalVendas,
-                totalCancelamentos: totalVendasCanceladas,
+                totalCancelamentos: totalCanceladas,
                 totalSangrias: totalSangrias,
                 totalSuprimentos: 0,
-                totalDinheiro: resumoPorTipo.DINHEIRO.sistema,
-                totalCartaoCredito: resumoPorTipo.CREDITO.sistema,
-                totalCartaoDebito: resumoPorTipo.DEBITO.sistema,
-                totalPix: resumoPorTipo.PIX.sistema,
-                totalConvenio: resumoPorTipo.CONVENIO.sistema,
-                totalOutros: 0,
+                totalDinheiro: totaisPorTipo["DINHEIRO"] || 0,
+                totalCartaoCredito: totaisPorTipo["CREDITO"] || 0,
+                totalCartaoDebito: totaisPorTipo["DEBITO"] || 0,
+                totalPix: totaisPorTipo["PIX"] || 0,
+                totalConvenio: totaisPorTipo["CONVENIO"] || 0,
+                totalOutros: totaisPorTipo["OUTROS"] || 0,
                 qtdVendas: vendas.filter(v => v.status !== "CANCELADA").length,
                 qtdCancelamentos: vendas.filter(v => v.status === "CANCELADA").length,
                 diferenca: valorDinheiroInformado - valorDinheiroSistema

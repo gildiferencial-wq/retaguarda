@@ -357,7 +357,7 @@ async function renderFechamento(
   dataFim?: string
 ) {
   // Buscar operador
-  let operador: any = null
+  let operador = null
   if (caixa.operador_atual_id) {
     const { data: op } = await supabase
       .from("operadores")

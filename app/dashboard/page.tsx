@@ -375,7 +375,7 @@ function DashboardContent() {
             }))
             
             setEmpresaNome(usuarioBypass.empresas?.razao_social || "Masystem")
-            setEmpresaLogotipo(usuarioBypass.empresas?.logo_url || usuarioBypass.empresas?.logotipo)
+            setEmpresaLogoUrl(usuarioBypass.empresas?.logo_url || usuarioBypass.empresas?.logotipo)
             setIsEmpresaDesenvolvedora(usuarioBypass.empresas?.empresa_desenvolvedora || false)
             
             // Limpar URL para não mostrar os parâmetros

@@ -204,7 +204,7 @@ export default function ImportarContasPagarPage() {
           }
 
           // Buscar fornecedor pelo CNPJ
-          let fornecedorId: number | null = null
+          let fornecedorId = null
           let fornecedorNome = ""
           if (linha.fornecedor_cnpj) {
             const cnpjLimpo = String(linha.fornecedor_cnpj).replace(/[^\d]/g, "")
@@ -232,7 +232,7 @@ export default function ImportarContasPagarPage() {
           }
           
           // Processar data_pagamento da planilha
-          let dataPagamento: string | null = null
+          let dataPagamento = null
           if (linha.data_pagamento) {
             dataPagamento = parseData(linha.data_pagamento)
           } else if (isPago) {

@@ -707,12 +707,12 @@ export default function EditarMovimentacaoPage({ params }: PageProps) {
       {/* Dialog busca produto */}
       <BuscaProdutoDialog
         open={dialogBuscaAberto}
-        onClose={() => setDialogBuscaAberto(false)}
-        empresaId={empresaIdRef.current || ""}
-        onSelecionarProduto={(produto) => {
+        onOpenChange={setDialogBuscaAberto}
+        onSelect={(produto) => {
           preencherProduto(produto)
           setDialogBuscaAberto(false)
         }}
+        searchTerm={codigoProduto}
       />
     </div>
   )

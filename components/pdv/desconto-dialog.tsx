@@ -14,7 +14,7 @@ interface DescontoDialogProps {
   onClose: () => void
   item: any | null
   operador: any
-  onSuccess: (itemId: string, descontoValor: number, tipoDesconto: "PERCENTUAL" | "VALOR") => void
+  onSuccess: (itemId: string, descontoValor: number) => void
 }
 
 export function DescontoDialog({ open, onClose, item, operador, onSuccess }: DescontoDialogProps) {
@@ -103,7 +103,7 @@ export function DescontoDialog({ open, onClose, item, operador, onSuccess }: Des
 
       console.log("[v0] Desconto aplicado com sucesso:", descontoCalculado)
 
-      onSuccess(item.id, descontoCalculado, tipoDesconto === "percentual" ? "PERCENTUAL" : "VALOR")
+      onSuccess(item.id, descontoCalculado)
       onClose()
     } catch (error: any) {
       console.error("[v0] Erro ao aplicar desconto:", error)

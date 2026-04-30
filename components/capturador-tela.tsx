@@ -19,7 +19,7 @@ export function CapturadorTela({ terminalId }: CapturadorTelaProps) {
   const iniciarCaptura = async () => {
     try {
       const stream = await navigator.mediaDevices.getDisplayMedia({
-        video: true,
+        video: { mediaSource: "screen" },
         audio: false,
       })
 

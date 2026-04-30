@@ -49,7 +49,7 @@ export default async function PropostaPage({ params }: PageProps) {
   }
 
   // Se o join do cliente nao trouxe os dados, buscar separadamente
-  let clienteData: any = Array.isArray(proposta.clientes) ? proposta.clientes[0] : proposta.clientes
+  let clienteData = proposta.clientes
   if (!clienteData || !clienteData.nome_razao_social) {
     const { data: clienteBuscado } = await supabase
       .from("clientes")
@@ -69,7 +69,7 @@ export default async function PropostaPage({ params }: PageProps) {
   }
 
   // Buscar itens da proposta
-  const { data: itensRaw } = await supabase
+  const { data: itens } = await supabase
     .from("propostas_representante_itens")
     .select(`
       id,
@@ -104,15 +104,10 @@ export default async function PropostaPage({ params }: PageProps) {
       .eq("id", propostaCompleta.id)
   }
 
-  const itens = (itensRaw || []).map((item: any) => ({
-    ...item,
-    produtos: Array.isArray(item.produtos) ? item.produtos[0] || { imagem_url: null } : item.produtos,
-  }))
-
   return (
     <PropostaClienteForm 
       proposta={propostaCompleta as any} 
-      itens={itens} 
+      itens={itens || []} 
       expirada={expirada || false}
       token={token}
     />

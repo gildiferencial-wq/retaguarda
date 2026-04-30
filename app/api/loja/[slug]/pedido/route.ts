@@ -29,7 +29,7 @@ export async function POST(
     const cliente_email = body.clienteEmail || body.cliente_email
     const observacoes = body.observacao || body.observacoes
     const formaPagamento = body.formaPagamento || body.forma_pagamento || "dinheiro"
-    const itens = Array.isArray(body.itens) ? body.itens : []
+    const itens = body.itens
     
     if (!filial_id) {
       return NextResponse.json({ error: "Filial e obrigatoria" }, { status: 400, headers: corsHeaders })
@@ -74,16 +74,7 @@ export async function POST(
     }
     
     let valorTotal = 0
-    type ItemValidado = {
-      produto_id: string
-      codigo: string
-      descricao: string
-      quantidade: number
-      preco_unitario: number
-      subtotal: number
-    }
-
-    const itensValidados: ItemValidado[] = []
+    const itensValidados = []
     
     for (const item of itens) {
       const produtoId = item.produtoId || item.produto_id

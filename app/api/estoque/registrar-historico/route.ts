@@ -22,17 +22,7 @@ export async function POST(req: NextRequest) {
       return NextResponse.json({ error: "filial_id obrigatorio para controle de estoque por filial" }, { status: 400 })
     }
 
-    type ResultadoHistorico = {
-      produto_id: string
-      erro_update?: string
-      erro_historico?: string
-      historico_id?: string
-      estoque_filial?: number
-      estoque_global?: number
-      ok?: boolean
-    }
-
-    const resultados: ResultadoHistorico[] = []
+    const resultados = []
     const isEntrada = tipo === "ENTRADA"
 
     for (const item of itens) {

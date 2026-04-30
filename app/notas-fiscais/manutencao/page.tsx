@@ -1,7 +1,7 @@
 "use client"
 
 import { useState, useEffect } from "react"
-import { createBrowserClient } from "@/lib/supabase/client"
+import { createBrowserClient } from "@supabase/ssr"
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
@@ -117,7 +117,10 @@ export default function ManutencaoNotasFiscaisPage() {
   const [filiais, setFiliais] = useState<any[]>([])
   const [filialSelecionadaNova, setFilialSelecionadaNova] = useState("")
   
-  const supabase = createBrowserClient()
+  const supabase = createBrowserClient(
+    process.env.NEXT_PUBLIC_SUPABASE_URL!,
+    process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!
+  )
   const { toast } = useToast()
 
   useEffect(() => {
@@ -1174,7 +1177,7 @@ export default function ManutencaoNotasFiscaisPage() {
             <DialogTitle>Transmitir Nota Fiscal</DialogTitle>
             <DialogDescription>
               A transmissao ira enviar a NF-e para o SEFAZ para autorizacao.
-              Nota: {notaSelecionada?.numero_nota || "Nova"} - Valor: {formatCurrency(notaSelecionada?.valor_total ?? null)}
+              Nota: {notaSelecionada?.numero_nota || "Nova"} - Valor: {formatCurrency(notaSelecionada?.valor_total)}
             </DialogDescription>
           </DialogHeader>
           <DialogFooter>

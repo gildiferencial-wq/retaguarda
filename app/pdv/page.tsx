@@ -13,8 +13,8 @@ export default async function PDVPage() {
 
   // IMPORTANTE: Buscar a empresa do usuario atraves da tabela usuarios_sistema (PRINCIPAL)
   // Isso garante que o usuario so acesse dados da empresa vinculada a ele
-  let empresa: any = null
-  let operador: any = null
+  let empresa = null
+  let operador = null
 
   // 1. PRINCIPAL: Buscar via usuarios_sistema (onde usuarios sao cadastrados)
   const { data: usuarioSistema } = await supabase

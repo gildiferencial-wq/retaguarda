@@ -87,16 +87,14 @@ export default function PrestadoresExternosPage() {
       if (error) throw error
 
       // Buscar dados das ordens
-      const ordemIds = [...new Set((ordensEtapas || []).map((e: any) => e.ordem_id))]
+      const ordemIds = [...new Set((ordensEtapas || []).map(e => e.ordem_id))]
       const { data: ordens } = await supabase
         .from("ordens_producao")
         .select("id, numero, descricao, empresa_id")
         .in("id", ordemIds)
       
       // Filtrar por empresa e formatar
-      const ordensMap = new Map<string, { id: string; numero: number; descricao: string; empresa_id: string }>(
-        (ordens || []).map((o: any) => [o.id, o]),
-      )
+      const ordensMap = new Map((ordens || []).map(o => [o.id, o]))
       const fornecedoresMap = new Map(fornecedores.map(f => [f.id, f.razao_social]))
       
       const etapasFormatadas: EtapaExterna[] = (ordensEtapas || [])
